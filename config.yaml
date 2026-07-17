@@ -1,0 +1,70 @@
+# 数据集路径配置
+dataset:
+  train_img_dir: "/home/pc/桌面/YL/hew/HN/train/RGB"
+  train_label_dir: "/home/pc/桌面/YL/hew/HN/train/Label"
+  train_dsm_dir: "/home/pc/桌面/YL/hew/HN/train/DSM"
+  val_img_dir: "/home/pc/桌面/YL/hew/HN/test/RGB"
+  val_label_dir: "/home/pc/桌面/YL/hew/HN/test/Label"
+  val_dsm_dir: "/home/pc/桌面/YL/hew/HN/test/DSM"
+  test_img_dir: "/home/pc/桌面/YL/hew/HN/test/RGB"
+  test_label_dir: "/home/pc/桌面/YL/hew/HN/test/Label"
+  test_dsm_dir: "/home/pc/桌面/YL/hew/HN/test/DSM"
+  use_dsm: True                                    # 是否使用DSM数据
+  class_names: ["Cropland", "Forest", "Grassland", "Wetland", "Water", "Unused Land","Built-up Area"]  # 类别名称
+#  manual_weight_scales:
+#    0: 12.0
+#    5: 8.0
+
+
+# 模型配置
+model:
+  name: "HDFNet"
+  num_classes: 7
+
+
+# 训练配置
+training:
+  random_seed: 42
+  max_epoch: 50
+  batch_size: 16
+  learning_rate: 1e-4            # SGD 推荐初始学习率
+  weight_decay: 5e-2           # 权重衰减
+  momentum: 0.9
+  nesterov: true
+  optimization: "AdamW"            # 保持 SGD 优化器
+  scheduler:
+    name: "CosineAnnealingWarmup"
+    warmup_epochs: 5            # 更长的warmup
+    warmup_init_factor: 0.1
+    eta_min: 1e-6                # 避免学习率过低
+  dynamic_loss_weighting:
+    enabled: true
+    start_alpha: 0.8
+    end_alpha: 0.2
+  image_size: [256,256]
+  log_interval: 24
+  loss_alpha: 0.5
+  use_focal_loss: true
+  focal_loss_gamma: 2          # 调低gamma，提升稳定性
+  use_amp: False                  # 启用混合精度训练
+  gradient_clip_norm: 5
+
+  use_early_stopping: True
+  early_stopping_patience: 20
+  early_stopping_metric: "val_mIoU"
+  early_stopping_min_delta: 0.0001
+
+# 日志和输出配置
+logging:
+  log_dir: "/home/pc/桌面/YL/hew/logh/421/tr-addpsf" # 训练日志目录
+  checkpoint_path: null               # 检查点路径（若无预训练模型则为null）
+  save_best_metrics: true             # 保存最佳epoch的指标
+
+# 测试配置
+test:
+  log_dir: "/home/pc/桌面/YL/hew/logh/421/te-addpsf"  # 测试日志目录
+  use_best_model: true                # 测试时使用最佳模型
+
+# 数据加载器配置
+data_loader:
+  num_workers: 8                      # 数据加载工作进程数

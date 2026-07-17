@@ -1,0 +1,46 @@
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# 编辑器配置
+.vscode/
+.idea/
+
+# 虚拟环境
+venv/
+env/
+.venv/
+
+# 模型权重
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# 数据集
+data/
+dataset/
+datasets/
+
+# 训练结果
+results/
+result/
+outputs/
+output/
+runs/
+logs/
+wandb/
+
+# 日志和临时文件
+*.log
+*.tmp
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 隐私配置
+.env
+*.key
